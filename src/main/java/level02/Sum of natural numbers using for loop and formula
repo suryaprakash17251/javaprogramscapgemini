@@ -1,0 +1,35 @@
+import java.util.Scanner;
+
+class NaturalNumberSumFor {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        // Get the number
+        int number = input.nextInt();
+
+        // Check whether it is a natural number
+        if (number > 0) {
+
+            // Calculate sum using formula
+            long formulaSum = (long) number * (number + 1L) / 2;
+
+            long loopSum = 0;
+
+            // Calculate sum using for loop
+            for (long i = 1; i <= number; i++) {
+                loopSum += i;
+            }
+
+            // Display and compare both results
+            System.out.println("Sum using formula: " + formulaSum);
+            System.out.println("Sum using for loop: " + loopSum);
+            System.out.println("Are both results equal? "
+                    + (formulaSum == loopSum));
+
+        } else {
+            System.out.println("Not a natural number");
+        }
+
+        input.close();
+    }
+}
